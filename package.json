@@ -1,0 +1,58 @@
+{
+    "name": "@jubstaa/glitchtip",
+    "version": "0.0.0",
+    "description": "Privacy-first Sentry SDK defaults for projects that report errors to a self-hosted GlitchTip",
+    "keywords": [
+        "glitchtip",
+        "sentry",
+        "error-tracking",
+        "privacy"
+    ],
+    "homepage": "https://github.com/Jubstaaa/glitchtip#readme",
+    "bugs": "https://github.com/Jubstaaa/glitchtip/issues",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Jubstaaa/glitchtip.git"
+    },
+    "license": "MIT",
+    "author": "İlker Balcılar",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "audit": "bun audit --audit-level=high",
+        "build": "tsc -p tsconfig.build.json",
+        "format": "prettier . --write",
+        "format:check": "prettier . --check",
+        "lint": "eslint .",
+        "prepack": "tsc -p tsconfig.build.json",
+        "pack:check": "publint --strict && attw --pack . --profile esm-only",
+        "test": "bun test",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core-10.json"
+    },
+    "devDependencies": {
+        "@arethetypeswrong/cli": "^0.18.5",
+        "@jubstaa/config": "^3.16.0",
+        "@sentry/core": "^11.23.0",
+        "@types/bun": "^1.4.5",
+        "eslint": "^10.16.0",
+        "prettier": "^3.10.2",
+        "publint": "^0.3.25",
+        "sentry-core-10": "npm:@sentry/core@10.78.0",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "peerDependencies": {
+        "@sentry/core": "^10.78.0 || ^11.0.0"
+    },
+    "packageManager": "bun@1.4.4",
+    "publishConfig": {
+        "access": "public"
+    }
+}

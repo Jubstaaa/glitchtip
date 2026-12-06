@@ -1,0 +1,11 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "@sentry/core": [
+                "./node_modules/sentry-core-10/build/types/index.d.ts"
+            ]
+        }
+    },
+    "include": ["src"]
+}

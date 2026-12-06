@@ -1,0 +1,10 @@
+{
+    "extends": "@jubstaa/config/tsconfig/library",
+    "compilerOptions": {
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "noEmit": true,
+        "types": ["bun"]
+    },
+    "include": ["src", "test", "eslint.config.ts", "prettier.config.ts"]
+}
