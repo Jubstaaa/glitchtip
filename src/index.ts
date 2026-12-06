@@ -1,5 +1,10 @@
 import type { ErrorEvent, Integration, Options } from '@sentry/core'
 
+type ScrubbableEvent = Pick<
+    ErrorEvent,
+    'breadcrumbs' | 'request' | 'server_name' | 'user'
+>
+
 const SESSION_INTEGRATIONS = new Set([
     'BrowserSession',
     'Http.Server',
@@ -21,7 +26,7 @@ export const BROWSER_EXTENSION_URLS = [
     /^safari(-web)?-extension:\/\//,
 ]
 
-export function scrubEvent(event: ErrorEvent): ErrorEvent {
+export function scrubEvent<E extends ScrubbableEvent>(event: E): E {
     const { request } = event
     if (request) {
         if (request.url) request.url = stripQuery(request.url)
@@ -36,7 +41,9 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
     return event
 }
 
-export function withoutSessions(integrations: Integration[]): Integration[] {
+export function withoutSessions<I extends Pick<Integration, 'name'>>(
+    integrations: I[]
+): I[] {
     return integrations.filter(({ name }) => !SESSION_INTEGRATIONS.has(name))
 }
 

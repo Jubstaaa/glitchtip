@@ -23,8 +23,10 @@ projects do not each carry their own copy.
   ingest.
 - Ignores browser-extension frames and a short list of errors that are noise
   rather than bugs, such as `ResizeObserver loop` warnings and aborted requests.
-- Works with `@sentry/core` 10 and 11, so it fits `@sentry/react-native`, which
-  is still on 10, as well as the browser, Next.js, Node and Bun SDKs.
+- Works with `@sentry/core` 10.75 and later and with 11, so it fits
+  `@sentry/react-native`, which is still on 10, as well as the browser,
+  Next.js, Node and Bun SDKs. Both majors can sit in one install, as in a
+  monorepo whose web app is on 11 and whose React Native app is on 10.
 
 ## Getting started
 
@@ -77,8 +79,9 @@ bun run build
 ```
 
 `typecheck` checks the source against `@sentry/core` 11 and, through
-`tsconfig.core-10.json`, against `@sentry/core` 10, so an option that only one
-major knows fails the build.
+`tsconfig.core-10.json`, against `@sentry/core` 10.75, so an option that only
+one major knows fails the build. `test/cross-major.test.ts` checks that options
+built against 11 still fit the options type of 10.
 
 ## License
 
