@@ -26,9 +26,9 @@ jobs:
             tag: ${{ steps.release.outputs.tag }}
         steps:
             - id: release
-              uses: Jubstaaa/deploy-actions/release-please@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
+              uses: Jubstaaa/deploy-actions/release-please@f7172e95fb1a542ea14027a7e27a32f5e88a56ab # v4.1.0
               with:
-                  app-id: ${{ vars.APP_ID }}
+                  client-id: ${{ vars.APP_CLIENT_ID }}
                   private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
     publish:
