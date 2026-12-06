@@ -86,9 +86,7 @@ built against 11 still fit the options type of 10.
 ## Release
 
 release-please opens the release pull request. Merging it runs `release.yml`,
-which stages the version on npm with `npm stage publish` through trusted
-publishing (OIDC, no token). A maintainer approves the staged version with 2FA
-on npmjs.com or with `npm stage approve`, and only then is it installable.
+which publishes the version to npm through trusted publishing (OIDC, no token).
 
 ## License
 
