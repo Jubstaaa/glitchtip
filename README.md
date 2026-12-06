@@ -83,6 +83,13 @@ bun run build
 one major knows fails the build. `test/cross-major.test.ts` checks that options
 built against 11 still fit the options type of 10.
 
+## Release
+
+release-please opens the release pull request. Merging it runs `release.yml`,
+which stages the version on npm with `npm stage publish` through trusted
+publishing (OIDC, no token). A maintainer approves the staged version with 2FA
+on npmjs.com or with `npm stage approve`, and only then is it installable.
+
 ## License
 
 [MIT](LICENSE)
