@@ -1,6 +1,6 @@
 {
     "name": "@jubstaa/glitchtip",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "description": "Privacy-first Sentry SDK defaults for projects that report errors to a self-hosted GlitchTip",
     "keywords": [
         "glitchtip",
