@@ -11,9 +11,11 @@ projects do not each carry their own copy.
 
 ## Features
 
-- Turns off every `dataCollection` category: cookies, headers, bodies, query
-  strings, user info, database query data, GraphQL and AI payloads and local
-  variables in stack frames.
+- Turns off the `dataCollection` categories that both SDK majors share:
+  cookies, headers, bodies, query strings, user info, database query data,
+  GraphQL and AI payloads and local variables in stack frames. MCP content
+  follows the AI setting. Queue task arguments, which only `@sentry/core` 11
+  knows, stay at the SDK default.
 - `scrubEvent` removes request details, the user, the host name and breadcrumbs
   from every event before it leaves the process, and strips the query string and
   fragment from the URL.
