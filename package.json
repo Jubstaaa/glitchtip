@@ -45,7 +45,7 @@
         "eslint": "^10.16.0",
         "prettier": "^3.10.2",
         "publint": "^0.3.25",
-        "sentry-core-10": "npm:@sentry/core@10.78.0",
+        "sentry-core-10": "npm:@sentry/core@11.21.0",
         "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "peerDependencies": {
