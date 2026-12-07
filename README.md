@@ -28,6 +28,21 @@ projects do not each carry their own copy.
   Next.js, Node and Bun SDKs. Both majors can sit in one install, as in a
   monorepo whose web app is on 11 and whose React Native app is on 10.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    app[Project Sentry.init] --> opts[glitchtipOptions]
+    opts --> dc[dataCollection off]
+    opts --> scrub[scrubEvent as beforeSend]
+    opts --> sessions[withoutSessions]
+    opts --> ignore[NOISY_ERRORS, BROWSER_EXTENSION_URLS]
+    dc & scrub & sessions & ignore --> sdk[Official Sentry SDK]
+    sdk --> gt[Self-hosted GlitchTip]
+```
+
+The package is plain options for the official SDK, not a wrapper: the project keeps calling its platform's `init`, so SDK upgrades need nothing from here. Scrubbing happens in the client because GlitchTip stores whatever arrives.
+
 ## Getting started
 
 ```bash
@@ -83,7 +98,7 @@ bun run build
 one major knows fails the build. `test/cross-major.test.ts` checks that options
 built against 11 still fit the options type of 10.
 
-## Release
+## Deployment
 
 release-please opens the release pull request. Merging it runs `release.yml`,
 which publishes the version to npm through trusted publishing (OIDC, no token).
