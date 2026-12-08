@@ -29,13 +29,15 @@
     "scripts": {
         "audit": "bun audit --audit-level=high",
         "build": "tsc -p tsconfig.build.json",
+        "dev": "bun test --watch",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
         "lint": "eslint .",
         "prepack": "tsc -p tsconfig.build.json",
         "pack:check": "publint --strict && attw --pack . --profile esm-only",
         "test": "bun test",
-        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core-10.json"
+        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core-10.json",
+        "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run build"
     },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
@@ -43,6 +45,7 @@
         "@sentry/core": "^11.23.0",
         "@types/bun": "^1.4.5",
         "eslint": "^10.16.0",
+        "lefthook": "^2.3.2",
         "prettier": "^3.10.2",
         "publint": "^0.3.25",
         "sentry-core-10": "npm:@sentry/core@10.78.0",

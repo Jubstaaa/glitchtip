@@ -85,12 +85,21 @@ scrubbing still runs.
 
 ## Development
 
+Requires Docker only.
+
 ```bash
-bun install
-bun run lint
-bun run typecheck
-bun run test
-bun run build
+docker compose up --watch
+```
+
+This installs the dependencies inside the container and runs the tests in
+watch mode; saving a file reruns them. The first run also installs the lefthook
+`pre-push` hook, which runs `bun run verify` (format, lint, typecheck, test and
+build) in the container before every push; if the hook is missing, write it
+with `docker compose run --rm dev bunx lefthook install`. Run the same checks
+by hand with:
+
+```bash
+docker compose run --rm dev bun run verify
 ```
 
 `typecheck` checks the source against `@sentry/core` 11 and, through
