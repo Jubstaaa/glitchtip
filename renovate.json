@@ -1,4 +1,11 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>Jubstaaa/configs"]
+    "extends": ["github>Jubstaaa/configs"],
+    "packageRules": [
+        {
+            "description": "sentry-core-10 (npm:@sentry/core@10.x) exists only to test the options against an SDK on @sentry/core 10; minor and patch updates within 10.x still flow.",
+            "matchDepNames": ["sentry-core-10"],
+            "allowedVersions": "<11"
+        }
+    ]
 }
