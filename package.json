@@ -41,7 +41,7 @@
     },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
-        "@jubstaa/config": "^3.16.0",
+        "@jubstaa/config": "^3.25.0",
         "@sentry/core": "^11.23.0",
         "@types/bun": "^1.4.5",
         "eslint": "^10.16.0",
