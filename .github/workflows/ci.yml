@@ -22,6 +22,7 @@ jobs:
             depcruise: false
             scripts: |
                 pack:check
+                size
 
     check:
         if: always()

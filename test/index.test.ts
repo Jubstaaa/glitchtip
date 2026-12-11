@@ -1,6 +1,6 @@
 import type { ErrorEvent, Integration } from '@sentry/core'
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 
 import { glitchtipOptions, scrubEvent, withoutSessions } from '../src/index.js'
 
