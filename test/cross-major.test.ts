@@ -1,6 +1,6 @@
 import type { Options as Core10Options } from 'sentry-core-10'
 
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 
 import { glitchtipOptions } from '../src/index.js'
 
