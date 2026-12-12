@@ -26,7 +26,7 @@ jobs:
             tag: ${{ steps.release.outputs.tag }}
         steps:
             - id: release
-              uses: Jubstaaa/deploy-actions/release-please@9ee3dd32a0a1d33d1874a00594253a762225b4e4 # v7.0.2
+              uses: Jubstaaa/deploy-actions/release-please@e5963ff3911168bec6cac1e7734a4e5e5279c1fa # v7.1.2
               with:
                   client-id: ${{ vars.APP_CLIENT_ID }}
                   private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -37,6 +37,6 @@ jobs:
         permissions:
             contents: read
             id-token: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/npm-publish.yml@78df5a3d12dfa6cfdd976ff0eb77f4320f752881 # v7.1.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/npm-publish.yml@e5963ff3911168bec6cac1e7734a4e5e5279c1fa # v7.1.2
         with:
             tag: ${{ inputs.tag || needs.release-please.outputs.tag }}

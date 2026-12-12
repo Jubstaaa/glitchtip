@@ -46,7 +46,7 @@
     },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
-        "@jubstaa/config": "^4.0.0",
+        "@jubstaa/config": "^4.1.1",
         "@sentry/core": "^11.23.0",
         "@sentry/nextjs": "^11.23.0",
         "@size-limit/file": "^14.3.0",
