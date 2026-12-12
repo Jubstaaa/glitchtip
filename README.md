@@ -110,10 +110,10 @@ import { reportRenderError } from '@jubstaa/glitchtip/next'
 useEffect(() => reportRenderError(error), [error])
 ```
 
-| Export              | What it does                                                                                                                                       |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `initGlitchtip`     | Calls `init` with `glitchtipOptions` and `environment` set to `NODE_ENV`; the options passed override both. Does nothing without a `dsn`.          |
-| `reportRenderError` | Reports an error caught by an error boundary, except one with a `digest`: that was thrown on the server, where the server SDK already reported it. |
+| Export              | What it does                                                                                                                                                                                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `initGlitchtip`     | Calls `init` with `glitchtipOptions` and `environment` set to `NODE_ENV`; the options passed override both. Does nothing without a `dsn`, so local and preview builds report nothing. Call it in `instrumentation-client.ts` and in the server and edge configs. |
+| `reportRenderError` | Reports an error caught by an error boundary, except one with a `digest`: that was thrown on the server, where the server SDK already reported it.                                                                                                               |
 
 ## Deployment
 
